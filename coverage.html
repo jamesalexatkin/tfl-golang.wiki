@@ -183,6 +183,7 @@ func (e HTTPError) Error() string <span class="cov0" title="0">{
 import (
         "context"
         "fmt"
+        "strconv"
 )
 
 // GetActiveServiceTypes returns the service type active for a mode. Currently only supports tube.
@@ -209,7 +210,7 @@ func (c *Client) GetArrivalPredictionsForMode(ctx context.Context, mode string, 
         path := fmt.Sprintf("/Mode/%s/Arrivals", mode)
 
         predictions := []Prediction{}
-        err := c.get(ctx, path, &amp;predictions)
+        err := c.getWithQueryParams(ctx, path, map[string]string{"count": strconv.Itoa(count)}, &amp;predictions)
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
