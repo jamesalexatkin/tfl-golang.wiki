@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>tfl-go: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/jamesalexatkin/tfl-go/accident_stats.go (100.0%)</option>
+				
+				<option value="file1">github.com/jamesalexatkin/tfl-go/bike_point.go (0.0%)</option>
+				
+				<option value="file2">github.com/jamesalexatkin/tfl-go/errors.go (0.0%)</option>
+				
+				<option value="file3">github.com/jamesalexatkin/tfl-go/mode.go (0.0%)</option>
+				
+				<option value="file4">github.com/jamesalexatkin/tfl-go/tfl.go (80.0%)</option>
+				
+				<option value="file5">github.com/jamesalexatkin/tfl-go/vehicle.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package tfl
+
+import (
+        "context"
+        "fmt"
+)
+
+// GetAccidentDetails gets all accident details for accidents occurring in the specified year.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/AccidentStats/AccidentStats_Get
+func (c *Client) GetAccidentDetails(ctx context.Context, year int) ([]AccidentDetail, error) <span class="cov8" title="1">{
+        path := fmt.Sprintf("/AccidentStats/%d", year)
+
+        accidentDetails := []AccidentDetail{}
+        err := c.get(ctx, path, &amp;accidentDetails)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return accidentDetails, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package tfl
+
+import (
+        "context"
+        "fmt"
+)
+
+// GetAllBikePoints gets all bike point locations.
+// The Place object has an addtionalProperties array which contains the nbBikes, nbDocks and nbSpaces numbers which
+// give the status of the BikePoint. A mismatch in these numbers i.e. nbDocks - (nbBikes + nbSpaces) != 0 indicates
+// broken docks.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/BikePoint/BikePoint_GetAll
+func (c *Client) GetAllBikePoints(ctx context.Context) ([]Place, error) <span class="cov0" title="0">{
+        path := "/BikePoint"
+
+        places := []Place{}
+        err := c.get(ctx, path, &amp;places)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return places, err</span>
+}
+
+// GetBikePoint gets the bike point with the given ID.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/BikePoint/BikePoint_Get
+func (c *Client) GetBikePoint(ctx context.Context, bikePointID string) (*Place, error) <span class="cov0" title="0">{
+        path := fmt.Sprintf("/BikePoint/%s", bikePointID)
+
+        place := Place{}
+        err := c.get(ctx, path, &amp;place)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return &amp;place, err</span>
+}
+
+// SearchBikePoint searches for bike stations by their name, a bike point's name often contains information about the
+// name of the street or nearby landmarks, for example. Note that the search result does not contain the
+// PlaceProperties i.e. the status or occupancy of the BikePoint, to get that information you should retrieve the
+// BikePoint by its id on /BikePoint/id.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/BikePoint/BikePoint_Search
+func (c *Client) SearchBikePoint(ctx context.Context, searchQuery string) (*Place, error) <span class="cov0" title="0">{
+        path := "/BikePoint/Search"
+
+        place := Place{}
+        err := c.getWithQueryParams(ctx, path, map[string]string{
+                "query": searchQuery,
+        }, &amp;place)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return &amp;place, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package tfl
+
+import "fmt"
+
+// HTTPError can be returned to represent a failed HTTP call.
+type HTTPError struct {
+        Status string
+        Body   string
+}
+
+func (e HTTPError) Error() string <span class="cov0" title="0">{
+        return fmt.Sprintf("%s: %s", e.Status, e.Body)
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package tfl
+
+import (
+        "context"
+        "fmt"
+)
+
+// GetActiveServiceTypes returns the service type active for a mode. Currently only supports tube.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Mode/Mode_GetActiveServiceTypes
+func (c *Client) GetActiveServiceTypes(ctx context.Context) ([]ActiveServiceType, error) <span class="cov0" title="0">{
+        path := "/Mode/ActiveServiceTypes"
+
+        activeServiceTypes := []ActiveServiceType{}
+        err := c.get(ctx, path, &amp;activeServiceTypes)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return activeServiceTypes, err</span>
+}
+
+// GetArrivalPredictionsForMode gets the next arrival predictions for all stops of a given mode.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Mode/Mode_Arrivals
+//
+//nolint:revive
+func (c *Client) GetArrivalPredictionsForMode(ctx context.Context, mode string, count int) ([]Prediction, error) <span class="cov0" title="0">{
+        path := fmt.Sprintf("/Mode/%s/Arrivals", mode)
+
+        predictions := []Prediction{}
+        err := c.get(ctx, path, &amp;predictions)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return predictions, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package tfl
+
+import (
+        "context"
+        "encoding/json"
+        "io"
+        "log/slog"
+        "net/http"
+)
+
+// APIBaseURL is the base URL domain for the TfL API.
+const APIBaseURL = "https://api.tfl.gov.uk"
+
+// Client provides a mechanism to interact with the TfL API.
+type Client struct {
+        AppID      string
+        AppKey     string
+        APIBaseURL string
+        HTTPClient *http.Client
+}
+
+// New returns a new client.
+func New(appID string, appKey string) *Client <span class="cov0" title="0">{
+        return &amp;Client{
+                AppID:      appID,
+                AppKey:     appKey,
+                APIBaseURL: APIBaseURL,
+                HTTPClient: &amp;http.Client{},
+        }
+}</span>
+
+func (c *Client) getWithQueryParams(
+        ctx context.Context,
+        path string,
+        params map[string]string,
+        responseBody any,
+) error <span class="cov8" title="1">{
+        path = c.APIBaseURL + path
+
+        req, err := http.NewRequestWithContext(ctx, http.MethodGet, path, nil)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">req.Header.Add("User-Agent", "go")
+        q := req.URL.Query()
+        q.Add("app_id", c.AppID)
+        q.Add("app_key", c.AppKey)
+        for key, value := range params </span><span class="cov0" title="0">{
+                q.Add(key, value)
+        }</span>
+        <span class="cov8" title="1">req.URL.RawQuery = q.Encode()
+
+        slog.Info(req.Method + " " + req.URL.String())
+
+        resp, err := c.HTTPClient.Do(req)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">defer resp.Body.Close()
+
+        if resp.StatusCode != http.StatusOK </span><span class="cov8" title="1">{
+                bodyStr, _ := io.ReadAll(resp.Body)
+
+                return HTTPError{Status: resp.Status, Body: string(bodyStr)}
+        }</span>
+
+        <span class="cov8" title="1">err = json.NewDecoder(resp.Body).Decode(responseBody)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (c *Client) get(ctx context.Context, path string, responseBody any) error <span class="cov8" title="1">{
+        return c.getWithQueryParams(ctx, path, map[string]string{}, responseBody)
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package tfl
+
+import (
+        "context"
+        "fmt"
+        "strings"
+)
+
+// GetVehiclePredictions gets the predictions for a given list of vehicle IDs.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Vehicle/Vehicle_Get
+func (c *Client) GetVehiclePredictions(ctx context.Context, vehicleIDs []string) ([]Prediction, error) <span class="cov0" title="0">{
+        joinedIDs := strings.Join(vehicleIDs, ",")
+        path := fmt.Sprintf("/Vehicle/%s/Arrivals", joinedIDs)
+
+        predictions := []Prediction{}
+        err := c.get(ctx, path, &amp;predictions)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return predictions, err</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
