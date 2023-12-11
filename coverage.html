@@ -63,9 +63,11 @@
 				
 				<option value="file3">github.com/jamesalexatkin/tfl-go/mode.go (0.0%)</option>
 				
-				<option value="file4">github.com/jamesalexatkin/tfl-go/tfl.go (80.0%)</option>
+				<option value="file4">github.com/jamesalexatkin/tfl-go/occupancy.go (0.0%)</option>
 				
-				<option value="file5">github.com/jamesalexatkin/tfl-go/vehicle.go (0.0%)</option>
+				<option value="file5">github.com/jamesalexatkin/tfl-go/tfl.go (80.0%)</option>
+				
+				<option value="file6">github.com/jamesalexatkin/tfl-go/vehicle.go (0.0%)</option>
 				
 				</select>
 			</div>
@@ -221,6 +223,86 @@ func (c *Client) GetArrivalPredictionsForMode(ctx context.Context, mode string, 
 
 import (
         "context"
+        "fmt"
+        "strings"
+)
+
+// GetCarParkOccupancy returns the occupancy for a car park with a given ID.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_Get
+func (c *Client) GetCarParkOccupancy(ctx context.Context, carParkID string) (*CarParkOccupancy, error) <span class="cov0" title="0">{
+        path := fmt.Sprintf("/Occupancy/CarPark/%s", carParkID)
+
+        carParkOccupancy := CarParkOccupancy{}
+        err := c.get(ctx, path, &amp;carParkOccupancy)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return &amp;carParkOccupancy, err</span>
+}
+
+// GetAllCarParkOccupancies returns the occupancy for all car parks that have occupancy data.
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_Get_0
+func (c *Client) GetAllCarParkOccupancies(ctx context.Context) ([]CarParkOccupancy, error) <span class="cov0" title="0">{
+        path := "/Occupancy/CarPark"
+
+        carParkOccupancies := []CarParkOccupancy{}
+        err := c.get(ctx, path, &amp;carParkOccupancies)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return carParkOccupancies, err</span>
+}
+
+// GetChargeConnectorOccupancy gets the occupancy for a charge connector with a given ID (sourceSystemPlaceId).
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_GetChargeConnectorStatus
+func (c *Client) GetChargeConnectorOccupancy(ctx context.Context, chargeConnectorIDs []string) ([]ChargeConnectorOccupancy, error) <span class="cov0" title="0">{
+        path := fmt.Sprintf("/Occupancy/ChargeConnector/%s", strings.Join(chargeConnectorIDs, ","))
+
+        chargeConnectorOccupancies := []ChargeConnectorOccupancy{}
+        err := c.get(ctx, path, &amp;chargeConnectorOccupancies)
+        if err != nil </span><span class="cov0" title="0">{
+                return []ChargeConnectorOccupancy{}, err
+        }</span>
+
+        <span class="cov0" title="0">return chargeConnectorOccupancies, err</span>
+}
+
+// GetAllChargeConnectorOccupancies gets the occupancy for all charge connectors.
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_GetAllChargeConnectorStatus
+func (c *Client) GetAllChargeConnectorOccupancies(ctx context.Context) ([]ChargeConnectorOccupancy, error) <span class="cov0" title="0">{
+        path := "/Occupancy/ChargeConnector"
+
+        chargeConnectorOccupancies := []ChargeConnectorOccupancy{}
+        err := c.get(ctx, path, &amp;chargeConnectorOccupancies)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return chargeConnectorOccupancies, err</span>
+}
+
+// GetBikePointOccupancies gets the occupancy for bike points.
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_GetBikePointsOccupancies
+func (c *Client) GetBikePointOccupancies(ctx context.Context, bikePointIDs []string) ([]BikePointOccupancy, error) <span class="cov0" title="0">{
+        path := fmt.Sprintf("/Occupancy/ChargeConnector/%s", strings.Join(bikePointIDs, ","))
+
+        bikePointOccupancies := []BikePointOccupancy{}
+        err := c.get(ctx, path, &amp;bikePointOccupancies)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return bikePointOccupancies, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package tfl
+
+import (
+        "context"
         "encoding/json"
         "io"
         "log/slog"
@@ -297,7 +379,7 @@ func (c *Client) get(ctx context.Context, path string, responseBody any) error <
 }</span>
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package tfl
+		<pre class="file" id="file6" style="display: none">package tfl
 
 import (
         "context"
