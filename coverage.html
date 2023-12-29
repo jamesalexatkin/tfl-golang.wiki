@@ -236,7 +236,6 @@ func (c *Client) GetCarParkOccupancy(ctx context.Context, carParkID string) (*Ca
         carParkOccupancy := CarParkOccupancy{}
 
         err := c.get(ctx, path, &amp;carParkOccupancy)
-
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
@@ -253,7 +252,6 @@ func (c *Client) GetAllCarParkOccupancies(ctx context.Context) ([]CarParkOccupan
         carParkOccupancies := []CarParkOccupancy{}
 
         err := c.get(ctx, path, &amp;carParkOccupancies)
-
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
@@ -276,7 +274,6 @@ func (c *Client) GetChargeConnectorOccupancy(
         chargeConnectorOccupancies := []ChargeConnectorOccupancy{}
 
         err := c.get(ctx, path, &amp;chargeConnectorOccupancies)
-
         if err != nil </span><span class="cov0" title="0">{
                 return []ChargeConnectorOccupancy{}, err
         }</span>
@@ -293,13 +290,11 @@ func (c *Client) GetAllChargeConnectorOccupancies(ctx context.Context) ([]Charge
         chargeConnectorOccupancies := []ChargeConnectorOccupancy{}
 
         err := c.get(ctx, path, &amp;chargeConnectorOccupancies)
-
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
 
         <span class="cov0" title="0">return chargeConnectorOccupancies, err</span>
-
 }
 
 // GetBikePointOccupancies gets the occupancy for bike points.
@@ -418,7 +413,6 @@ func (c *Client) GetVehiclePredictions(ctx context.Context, vehicleIDs []string)
         predictions := []Prediction{}
 
         err := c.get(ctx, path, &amp;predictions)
-
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
