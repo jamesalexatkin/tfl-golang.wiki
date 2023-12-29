@@ -65,7 +65,7 @@
 				
 				<option value="file4">github.com/jamesalexatkin/tfl-go/occupancy.go (0.0%)</option>
 				
-				<option value="file5">github.com/jamesalexatkin/tfl-go/tfl.go (80.0%)</option>
+				<option value="file5">github.com/jamesalexatkin/tfl-go/tfl.go (84.0%)</option>
 				
 				<option value="file6">github.com/jamesalexatkin/tfl-go/vehicle.go (0.0%)</option>
 				
@@ -234,7 +234,9 @@ func (c *Client) GetCarParkOccupancy(ctx context.Context, carParkID string) (*Ca
         path := fmt.Sprintf("/Occupancy/CarPark/%s", carParkID)
 
         carParkOccupancy := CarParkOccupancy{}
+
         err := c.get(ctx, path, &amp;carParkOccupancy)
+
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
@@ -243,12 +245,15 @@ func (c *Client) GetCarParkOccupancy(ctx context.Context, carParkID string) (*Ca
 }
 
 // GetAllCarParkOccupancies returns the occupancy for all car parks that have occupancy data.
+//
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_Get_0
 func (c *Client) GetAllCarParkOccupancies(ctx context.Context) ([]CarParkOccupancy, error) <span class="cov0" title="0">{
         path := "/Occupancy/CarPark"
 
         carParkOccupancies := []CarParkOccupancy{}
+
         err := c.get(ctx, path, &amp;carParkOccupancies)
+
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
@@ -257,6 +262,7 @@ func (c *Client) GetAllCarParkOccupancies(ctx context.Context) ([]CarParkOccupan
 }
 
 // GetChargeConnectorOccupancy gets the occupancy for a charge connector with a given ID (sourceSystemPlaceId).
+//
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_GetChargeConnectorStatus
 func (c *Client) GetChargeConnectorOccupancy(
         ctx context.Context,
@@ -268,7 +274,9 @@ func (c *Client) GetChargeConnectorOccupancy(
         path := fmt.Sprintf("/Occupancy/ChargeConnector/%s", strings.Join(chargeConnectorIDs, ","))
 
         chargeConnectorOccupancies := []ChargeConnectorOccupancy{}
+
         err := c.get(ctx, path, &amp;chargeConnectorOccupancies)
+
         if err != nil </span><span class="cov0" title="0">{
                 return []ChargeConnectorOccupancy{}, err
         }</span>
@@ -277,25 +285,32 @@ func (c *Client) GetChargeConnectorOccupancy(
 }
 
 // GetAllChargeConnectorOccupancies gets the occupancy for all charge connectors.
+//
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_GetAllChargeConnectorStatus
 func (c *Client) GetAllChargeConnectorOccupancies(ctx context.Context) ([]ChargeConnectorOccupancy, error) <span class="cov0" title="0">{
         path := "/Occupancy/ChargeConnector"
 
         chargeConnectorOccupancies := []ChargeConnectorOccupancy{}
+
         err := c.get(ctx, path, &amp;chargeConnectorOccupancies)
+
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
 
         <span class="cov0" title="0">return chargeConnectorOccupancies, err</span>
+
 }
 
 // GetBikePointOccupancies gets the occupancy for bike points.
+//
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_GetBikePointsOccupancies
 func (c *Client) GetBikePointOccupancies(ctx context.Context, bikePointIDs []string) ([]BikePointOccupancy, error) <span class="cov0" title="0">{
+
         path := fmt.Sprintf("/Occupancy/ChargeConnector/%s", strings.Join(bikePointIDs, ","))
 
         bikePointOccupancies := []BikePointOccupancy{}
+
         err := c.get(ctx, path, &amp;bikePointOccupancies)
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
@@ -327,7 +342,7 @@ type Client struct {
 }
 
 // New returns a new client.
-func New(appID string, appKey string) *Client <span class="cov0" title="0">{
+func New(appID string, appKey string) *Client <span class="cov8" title="1">{
         return &amp;Client{
                 AppID:      appID,
                 AppKey:     appKey,
@@ -397,11 +412,15 @@ import (
 //
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Vehicle/Vehicle_Get
 func (c *Client) GetVehiclePredictions(ctx context.Context, vehicleIDs []string) ([]Prediction, error) <span class="cov0" title="0">{
+
         joinedIDs := strings.Join(vehicleIDs, ",")
+
         path := fmt.Sprintf("/Vehicle/%s/Arrivals", joinedIDs)
 
         predictions := []Prediction{}
+
         err := c.get(ctx, path, &amp;predictions)
+
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
