@@ -306,7 +306,6 @@ func (c *Client) GetAllChargeConnectorOccupancies(ctx context.Context) ([]Charge
 //
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Occupancy/Occupancy_GetBikePointsOccupancies
 func (c *Client) GetBikePointOccupancies(ctx context.Context, bikePointIDs []string) ([]BikePointOccupancy, error) <span class="cov0" title="0">{
-
         path := fmt.Sprintf("/Occupancy/ChargeConnector/%s", strings.Join(bikePointIDs, ","))
 
         bikePointOccupancies := []BikePointOccupancy{}
@@ -412,7 +411,6 @@ import (
 //
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Vehicle/Vehicle_Get
 func (c *Client) GetVehiclePredictions(ctx context.Context, vehicleIDs []string) ([]Prediction, error) <span class="cov0" title="0">{
-
         joinedIDs := strings.Join(vehicleIDs, ",")
 
         path := fmt.Sprintf("/Vehicle/%s/Arrivals", joinedIDs)
