@@ -57,17 +57,19 @@
 				
 				<option value="file0">github.com/jamesalexatkin/tfl-go/accident_stats.go (100.0%)</option>
 				
-				<option value="file1">github.com/jamesalexatkin/tfl-go/bike_point.go (0.0%)</option>
+				<option value="file1">github.com/jamesalexatkin/tfl-go/bike_point.go (100.0%)</option>
 				
 				<option value="file2">github.com/jamesalexatkin/tfl-go/errors.go (0.0%)</option>
 				
-				<option value="file3">github.com/jamesalexatkin/tfl-go/mode.go (0.0%)</option>
+				<option value="file3">github.com/jamesalexatkin/tfl-go/internal/test/test.go (93.8%)</option>
 				
-				<option value="file4">github.com/jamesalexatkin/tfl-go/occupancy.go (0.0%)</option>
+				<option value="file4">github.com/jamesalexatkin/tfl-go/mode.go (0.0%)</option>
 				
-				<option value="file5">github.com/jamesalexatkin/tfl-go/tfl.go (84.0%)</option>
+				<option value="file5">github.com/jamesalexatkin/tfl-go/occupancy.go (0.0%)</option>
 				
-				<option value="file6">github.com/jamesalexatkin/tfl-go/vehicle.go (0.0%)</option>
+				<option value="file6">github.com/jamesalexatkin/tfl-go/tfl.go (88.0%)</option>
+				
+				<option value="file7">github.com/jamesalexatkin/tfl-go/vehicle.go (0.0%)</option>
 				
 				</select>
 			</div>
@@ -117,31 +119,31 @@ import (
 // broken docks.
 //
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/BikePoint/BikePoint_GetAll
-func (c *Client) GetAllBikePoints(ctx context.Context) ([]Place, error) <span class="cov0" title="0">{
+func (c *Client) GetAllBikePoints(ctx context.Context) ([]Place, error) <span class="cov8" title="1">{
         path := "/BikePoint"
 
         places := []Place{}
         err := c.get(ctx, path, &amp;places)
-        if err != nil </span><span class="cov0" title="0">{
+        if err != nil </span><span class="cov8" title="1">{
                 return nil, err
         }</span>
 
-        <span class="cov0" title="0">return places, err</span>
+        <span class="cov8" title="1">return places, err</span>
 }
 
 // GetBikePoint gets the bike point with the given ID.
 //
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/BikePoint/BikePoint_Get
-func (c *Client) GetBikePoint(ctx context.Context, bikePointID string) (*Place, error) <span class="cov0" title="0">{
+func (c *Client) GetBikePoint(ctx context.Context, bikePointID string) (*Place, error) <span class="cov8" title="1">{
         path := fmt.Sprintf("/BikePoint/%s", bikePointID)
 
         place := Place{}
         err := c.get(ctx, path, &amp;place)
-        if err != nil </span><span class="cov0" title="0">{
+        if err != nil </span><span class="cov8" title="1">{
                 return nil, err
         }</span>
 
-        <span class="cov0" title="0">return &amp;place, err</span>
+        <span class="cov8" title="1">return &amp;place, err</span>
 }
 
 // SearchBikePoint searches for bike stations by their name, a bike point's name often contains information about the
@@ -150,18 +152,18 @@ func (c *Client) GetBikePoint(ctx context.Context, bikePointID string) (*Place, 
 // BikePoint by its id on /BikePoint/id.
 //
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/BikePoint/BikePoint_Search
-func (c *Client) SearchBikePoint(ctx context.Context, searchQuery string) (*Place, error) <span class="cov0" title="0">{
+func (c *Client) SearchBikePoint(ctx context.Context, searchQuery string) ([]Place, error) <span class="cov8" title="1">{
         path := "/BikePoint/Search"
 
-        place := Place{}
+        places := []Place{}
         err := c.getWithQueryParams(ctx, path, map[string]string{
                 "query": searchQuery,
-        }, &amp;place)
-        if err != nil </span><span class="cov0" title="0">{
+        }, &amp;places)
+        if err != nil </span><span class="cov8" title="1">{
                 return nil, err
         }</span>
 
-        <span class="cov0" title="0">return &amp;place, err</span>
+        <span class="cov8" title="1">return places, err</span>
 }
 </pre>
 		
@@ -180,7 +182,54 @@ func (e HTTPError) Error() string <span class="cov0" title="0">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">package tfl
+		<pre class="file" id="file3" style="display: none">package test
+
+import (
+        "os"
+        "testing"
+
+        "github.com/jamesalexatkin/tfl-go"
+        "github.com/stretchr/testify/require"
+)
+
+const latLonEpsilon = 0.005
+
+// SkipIfShort can be used to skip a test if the tests are run with the `-short` flag.
+func SkipIfShort(t *testing.T) <span class="cov8" title="1">{
+        t.Helper()
+
+        if testing.Short() </span><span class="cov0" title="0">{
+                t.Skip()
+        }</span>
+}
+
+// NewTestClient creates a new client for integration tests.
+func NewTestClient() *tfl.Client <span class="cov8" title="1">{
+        appID := os.Getenv("APP_ID")
+        appKey := os.Getenv("APP_KEY")
+
+        return tfl.New(appID, appKey)
+}</span>
+
+// RequireBikePointsEqual ensures that two bike points are equal.
+// This uses a shallow comparison, leaving out additional properties which have modification timestamps
+// and would cause tests to be more brittle.
+func RequireBikePointsEqual(t *testing.T, expectedBikePoint *tfl.Place, bikePoint *tfl.Place) <span class="cov8" title="1">{
+        t.Helper()
+
+        require.Equal(t, expectedBikePoint.ID, bikePoint.ID)
+        require.Equal(t, expectedBikePoint.URL, bikePoint.URL)
+        require.Equal(t, expectedBikePoint.CommonName, bikePoint.CommonName)
+        require.Equal(t, expectedBikePoint.Distance, bikePoint.Distance)
+        require.Equal(t, expectedBikePoint.PlaceType, bikePoint.PlaceType)
+        require.Equal(t, expectedBikePoint.Children, bikePoint.Children)
+        require.Equal(t, expectedBikePoint.ChildrenURLs, bikePoint.ChildrenURLs)
+        require.InEpsilon(t, expectedBikePoint.Lat, bikePoint.Lat, latLonEpsilon)
+        require.InEpsilon(t, expectedBikePoint.Lon, bikePoint.Lon, latLonEpsilon)
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package tfl
 
 import (
         "context"
@@ -219,7 +268,7 @@ func (c *Client) GetArrivalPredictionsForMode(ctx context.Context, mode string, 
 }
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package tfl
+		<pre class="file" id="file5" style="display: none">package tfl
 
 import (
         "context"
@@ -314,7 +363,7 @@ func (c *Client) GetBikePointOccupancies(ctx context.Context, bikePointIDs []str
 }
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package tfl
+		<pre class="file" id="file6" style="display: none">package tfl
 
 import (
         "context"
@@ -361,7 +410,7 @@ func (c *Client) getWithQueryParams(
         q := req.URL.Query()
         q.Add("app_id", c.AppID)
         q.Add("app_key", c.AppKey)
-        for key, value := range params </span><span class="cov0" title="0">{
+        for key, value := range params </span><span class="cov8" title="1">{
                 q.Add(key, value)
         }</span>
         <span class="cov8" title="1">req.URL.RawQuery = q.Encode()
@@ -394,7 +443,7 @@ func (c *Client) get(ctx context.Context, path string, responseBody any) error <
 }</span>
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package tfl
+		<pre class="file" id="file7" style="display: none">package tfl
 
 import (
         "context"
