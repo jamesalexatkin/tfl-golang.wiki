@@ -67,11 +67,9 @@
 				
 				<option value="file5">github.com/jamesalexatkin/tfl-go/occupancy.go (0.0%)</option>
 				
-				<option value="file6">github.com/jamesalexatkin/tfl-go/place.go (0.0%)</option>
+				<option value="file6">github.com/jamesalexatkin/tfl-go/tfl.go (88.0%)</option>
 				
-				<option value="file7">github.com/jamesalexatkin/tfl-go/tfl.go (88.0%)</option>
-				
-				<option value="file8">github.com/jamesalexatkin/tfl-go/vehicle.go (0.0%)</option>
+				<option value="file7">github.com/jamesalexatkin/tfl-go/vehicle.go (0.0%)</option>
 				
 				</select>
 			</div>
@@ -369,103 +367,6 @@ func (c *Client) GetBikePointOccupancies(ctx context.Context, bikePointIDs []str
 
 import (
         "context"
-        "fmt"
-        "strconv"
-        "strings"
-)
-
-// GetAllPlaceCategories gets a list of all of the available place property categories and keys.
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_MetaCategories
-func (c *Client) GetAllPlaceCategories(ctx context.Context, carParkID string) ([]PlaceCategory, error) <span class="cov0" title="0">{
-        path := "/Place/Meta/Categories"
-
-        placeCategories := []PlaceCategory{}
-        err := c.get(ctx, path, &amp;placeCategories)
-        if err != nil </span><span class="cov0" title="0">{
-                return nil, err
-        }</span>
-
-        <span class="cov0" title="0">return placeCategories, err</span>
-}
-
-// GetAllPlaceTypes Gets a list of the available types of Place.
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_MetaPlaceTypes
-func (c *Client) GetAllPlaceTypes(ctx context.Context, carParkID string) ([]PlaceCategory, error) <span class="cov0" title="0">{
-        path := "/Place/Meta/PlaceTypes"
-
-        placeCategories := []PlaceCategory{}
-        err := c.get(ctx, path, &amp;placeCategories)
-        if err != nil </span><span class="cov0" title="0">{
-                return nil, err
-        }</span>
-
-        <span class="cov0" title="0">return placeCategories, err</span>
-}
-
-// Gets the set of streets associated with a post code.
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_GetStreetsByPostCode
-// TODO
-
-// GetPlacesByType gets all places of a given type.
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_GetByType
-func (c *Client) GetPlacesByType(ctx context.Context, types []string, activeOnly *bool) ([]Place, error) <span class="cov0" title="0">{
-        path := fmt.Sprintf("/Place/Type/%s", strings.Join(types, ","))
-
-        places := []Place{}
-
-        var queryParams map[string]string
-        if activeOnly != nil </span><span class="cov0" title="0">{
-                queryParams = map[string]string{"activeOnly": strconv.FormatBool(*activeOnly)}
-        }</span>
-
-        <span class="cov0" title="0">err := c.getWithQueryParams(ctx, path, queryParams, &amp;places)
-        if err != nil </span><span class="cov0" title="0">{
-                return nil, err
-        }</span>
-
-        <span class="cov0" title="0">return places, nil</span>
-}
-
-// GetPlace gets the place with the given id.
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_Get
-func (c *Client) GetPlace(ctx context.Context, bikePointID string) (*Place, error) <span class="cov0" title="0">{
-        path := fmt.Sprintf("/Place/%s", bikePointID)
-
-        place := Place{}
-        err := c.get(ctx, path, &amp;place)
-        if err != nil </span><span class="cov0" title="0">{
-                return nil, err
-        }</span>
-
-        <span class="cov0" title="0">return &amp;place, err</span>
-}
-
-// Gets the places that lie within a geographic region. The geographic region of interest can either be specified by using a lat/lon geo-point and a radius in metres to return places within the locus defined by the lat/lon of its centre or alternatively, by the use of a bounding box defined by the lat/lon of its north-west and south-east corners. Optionally filters on type and can strip properties for a smaller payload.
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_GetByGeo
-
-// Gets any places of the given type whose geography intersects the given latitude and longitude. In practice this means the Place must be polygonal e.g. a BoroughBoundary.
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_GetAt
-
-// Gets the place overlay for a given set of co-ordinates and a given width/height.
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_GetOverlay
-
-// Gets all places that matches the given query
-//
-// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Place/Place_Search
-</pre>
-		
-		<pre class="file" id="file7" style="display: none">package tfl
-
-import (
-        "context"
         "encoding/json"
         "io"
         "log/slog"
@@ -542,7 +443,7 @@ func (c *Client) get(ctx context.Context, path string, responseBody any) error <
 }</span>
 </pre>
 		
-		<pre class="file" id="file8" style="display: none">package tfl
+		<pre class="file" id="file7" style="display: none">package tfl
 
 import (
         "context"
