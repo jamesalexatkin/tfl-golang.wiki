@@ -63,7 +63,7 @@
 				
 				<option value="file3">github.com/jamesalexatkin/tfl-go/internal/test/test.go (93.8%)</option>
 				
-				<option value="file4">github.com/jamesalexatkin/tfl-go/mode.go (0.0%)</option>
+				<option value="file4">github.com/jamesalexatkin/tfl-go/mode.go (100.0%)</option>
 				
 				<option value="file5">github.com/jamesalexatkin/tfl-go/occupancy.go (0.0%)</option>
 				
@@ -240,31 +240,31 @@ import (
 // GetActiveServiceTypes returns the service type active for a mode. Currently only supports tube.
 //
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Mode/Mode_GetActiveServiceTypes
-func (c *Client) GetActiveServiceTypes(ctx context.Context) ([]ActiveServiceType, error) <span class="cov0" title="0">{
+func (c *Client) GetActiveServiceTypes(ctx context.Context) ([]ActiveServiceType, error) <span class="cov8" title="1">{
         path := "/Mode/ActiveServiceTypes"
 
         activeServiceTypes := []ActiveServiceType{}
         err := c.get(ctx, path, &amp;activeServiceTypes)
-        if err != nil </span><span class="cov0" title="0">{
+        if err != nil </span><span class="cov8" title="1">{
                 return nil, err
         }</span>
 
-        <span class="cov0" title="0">return activeServiceTypes, err</span>
+        <span class="cov8" title="1">return activeServiceTypes, err</span>
 }
 
 // GetArrivalPredictionsForMode gets the next arrival predictions for all stops of a given mode.
 //
 // https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Mode/Mode_Arrivals
-func (c *Client) GetArrivalPredictionsForMode(ctx context.Context, mode string, count int) ([]Prediction, error) <span class="cov0" title="0">{
+func (c *Client) GetArrivalPredictionsForMode(ctx context.Context, mode string, count int) ([]Prediction, error) <span class="cov8" title="1">{
         path := fmt.Sprintf("/Mode/%s/Arrivals", mode)
 
         predictions := []Prediction{}
         err := c.getWithQueryParams(ctx, path, map[string]string{"count": strconv.Itoa(count)}, &amp;predictions)
-        if err != nil </span><span class="cov0" title="0">{
+        if err != nil </span><span class="cov8" title="1">{
                 return nil, err
         }</span>
 
-        <span class="cov0" title="0">return predictions, err</span>
+        <span class="cov8" title="1">return predictions, err</span>
 }
 </pre>
 		
