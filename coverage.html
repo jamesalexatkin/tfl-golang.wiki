@@ -61,15 +61,19 @@
 				
 				<option value="file2">github.com/jamesalexatkin/tfl-golang/errors.go (0.0%)</option>
 				
-				<option value="file3">github.com/jamesalexatkin/tfl-golang/internal/test/test.go (93.8%)</option>
+				<option value="file3">github.com/jamesalexatkin/tfl-golang/internal/conv/conv.go (0.0%)</option>
 				
-				<option value="file4">github.com/jamesalexatkin/tfl-golang/mode.go (100.0%)</option>
+				<option value="file4">github.com/jamesalexatkin/tfl-golang/internal/test/test.go (93.8%)</option>
 				
-				<option value="file5">github.com/jamesalexatkin/tfl-golang/occupancy.go (0.0%)</option>
+				<option value="file5">github.com/jamesalexatkin/tfl-golang/line.go (0.0%)</option>
 				
-				<option value="file6">github.com/jamesalexatkin/tfl-golang/tfl.go (88.0%)</option>
+				<option value="file6">github.com/jamesalexatkin/tfl-golang/mode.go (100.0%)</option>
 				
-				<option value="file7">github.com/jamesalexatkin/tfl-golang/vehicle.go (0.0%)</option>
+				<option value="file7">github.com/jamesalexatkin/tfl-golang/occupancy.go (0.0%)</option>
+				
+				<option value="file8">github.com/jamesalexatkin/tfl-golang/tfl.go (88.0%)</option>
+				
+				<option value="file9">github.com/jamesalexatkin/tfl-golang/vehicle.go (0.0%)</option>
 				
 				</select>
 			</div>
@@ -182,7 +186,16 @@ func (e HTTPError) Error() string <span class="cov0" title="0">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">package test
+		<pre class="file" id="file3" style="display: none">package conv
+
+import "strings"
+
+func StringSliceToString(s []string) string <span class="cov0" title="0">{
+        return strings.Join(s, ",")
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package test
 
 import (
         "os"
@@ -229,7 +242,32 @@ func RequireBikePointsEqual(t *testing.T, expectedBikePoint *tfl.Place, bikePoin
 }</span>
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package tfl
+		<pre class="file" id="file5" style="display: none">package tfl
+
+import (
+        "context"
+        "fmt"
+
+        "github.com/jamesalexatkin/tfl-golang/internal/conv"
+)
+
+// GetLineStatusByMode gets the line status of all lines for the given modes.
+//
+// https://api.tfl.gov.uk/swagger/ui/index.html?url=/swagger/docs/v1#!/Line/Line_StatusByMode
+func (c *Client) GetLineStatusByMode(ctx context.Context, modes []string) ([]Status, error) <span class="cov0" title="0">{
+        path := fmt.Sprintf("/Line/Mode/%s/Status", conv.StringSliceToString(modes))
+
+        statuses := []Status{}
+        err := c.get(ctx, path, &amp;statuses)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return statuses, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package tfl
 
 import (
         "context"
@@ -268,7 +306,7 @@ func (c *Client) GetArrivalPredictionsForMode(ctx context.Context, mode string, 
 }
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package tfl
+		<pre class="file" id="file7" style="display: none">package tfl
 
 import (
         "context"
@@ -363,7 +401,7 @@ func (c *Client) GetBikePointOccupancies(ctx context.Context, bikePointIDs []str
 }
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package tfl
+		<pre class="file" id="file8" style="display: none">package tfl
 
 import (
         "context"
@@ -443,7 +481,7 @@ func (c *Client) get(ctx context.Context, path string, responseBody any) error <
 }</span>
 </pre>
 		
-		<pre class="file" id="file7" style="display: none">package tfl
+		<pre class="file" id="file9" style="display: none">package tfl
 
 import (
         "context"
