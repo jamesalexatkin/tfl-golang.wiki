@@ -71,7 +71,7 @@
 				
 				<option value="file7">github.com/jamesalexatkin/tfl-golang/occupancy.go (0.0%)</option>
 				
-				<option value="file8">github.com/jamesalexatkin/tfl-golang/tfl.go (88.0%)</option>
+				<option value="file8">github.com/jamesalexatkin/tfl-golang/tfl.go (87.5%)</option>
 				
 				<option value="file9">github.com/jamesalexatkin/tfl-golang/vehicle.go (0.0%)</option>
 				
@@ -408,7 +408,6 @@ import (
         "context"
         "encoding/json"
         "io"
-        "log/slog"
         "net/http"
 )
 
@@ -453,8 +452,6 @@ func (c *Client) getWithQueryParams(
                 q.Add(key, value)
         }</span>
         <span class="cov8" title="1">req.URL.RawQuery = q.Encode()
-
-        slog.Info(req.Method + " " + req.URL.String())
 
         resp, err := c.HTTPClient.Do(req)
         if err != nil </span><span class="cov0" title="0">{
